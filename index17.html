@@ -1,0 +1,334 @@
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز تلغيم اصور</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --hacker-green: #00ff00;
+            --cyber-blue: #0066ff;
+            --terminal-red: #ff0033;
+            --matrix-bg: rgba(0, 0, 0, 0.9);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--matrix-bg);
+            overflow: hidden;
+            font-family: 'Cairo', 'Courier New', monospace;
+            color: var(--hacker-green);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            box-shadow: 0 0 30px var(--cyber-blue);
+            width: 90%;
+            max-width: 450px;
+            border: 1px solid var(--hacker-green);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            text-shadow: 0 0 15px var(--hacker-green);
+            color: var(--cyber-blue);
+        }
+
+        input[type="file"],
+        input[type="text"] {
+            width: 95%;
+            padding: 15px;
+            margin: 15px 0;
+            background: #111;
+            border: 1px solid var(--cyber-blue);
+            color: var(--hacker-green);
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .btn {
+            width: 100%;
+            background: linear-gradient(45deg, #001a33, #000d1a);
+            border: 1px solid var(--cyber-blue);
+            color: var(--hacker-green);
+            padding: 15px;
+            font-size: 1.1rem;
+            margin-top: 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            box-shadow: 0 0 25px var(--cyber-blue);
+            text-shadow: 0 0 10px var(--hacker-green);
+        }
+
+        .btn i {
+            margin-left: 10px;
+        }
+
+        .footer {
+            margin-top: 25px;
+        }
+
+        .footer-btn {
+            background: #1a1a1a;
+            border: 1px solid var(--terminal-red);
+            color: var(--terminal-red);
+            padding: 10px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .footer-btn:hover {
+            box-shadow: 0 0 15px var(--terminal-red);
+        }
+
+        .loader {
+            display: none;
+            border: 4px solid #1a1a1a;
+            border-top: 4px solid var(--cyber-blue);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        .success-msg {
+            display: none;
+            color: var(--hacker-green);
+            font-size: 1.2rem;
+            margin: 20px 0;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hacker-text {
+            text-shadow: 0 0 8px var(--hacker-green);
+        }
+        .credits {
+            margin-top: 40px;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hacker-icon {
+            color: var(--hacker-green);
+            font-size: 2.5em;
+            filter: drop-shadow(0 0 5px var(--hacker-green));
+            margin-bottom: 15px;
+            animation: icon-glitch 2s infinite;
+        }
+
+        @keyframes icon-glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        .divider {
+            border: 0;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                var(--hacker-red) 50%, 
+                transparent 100%);
+            margin: 15px auto;
+            width: 80%;
+            box-shadow: 0 0 10px var(--hacker-red);
+        }
+
+        .rights-text {
+            color: var(--hacker-blue);
+            font-size: 14px;
+            text-shadow: 0 0 8px var(--hacker-blue);
+            position: relative;
+            font-family: 'Courier New', monospace;
+        }
+
+        .secret-link {
+            color: var(--hacker-green);
+            text-decoration: none;
+            position: relative;
+            animation: glow 1.5s ease-in-out infinite;
+            text-shadow: 0 0 10px var(--hacker-green);
+        }
+
+        .secret-link::before {
+            content: "・・・・・";
+            position: absolute;
+            left: 0;
+        }
+
+        .secret-link:hover::after {
+            content: "الدخول إلى لوحة التحكم";
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--hacker-green);
+            background: rgba(0,0,0,0.9);
+            padding: 2px 5px;
+            border-radius: 3px;
+            top: -25px;
+            white-space: nowrap;
+            text-shadow: 0 0 15px var(--hacker-green);
+        }
+
+        @keyframes glow {
+            0% { text-shadow: 0 0 5px var(--hacker-green); }
+            50% { text-shadow: 0 0 20px var(--hacker-green); }
+            100% { text-shadow: 0 0 5px var(--hacker-green); }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="content">
+    <h1><i class="fas fa-terminal"></i> مركز التلغيم</h1>
+    <form id="uploadForm" action="upload.php" method="POST" enctype="multipart/form-data">
+        <div style="position: relative;">
+            <input type="file" name="image" required>
+            <i class="fas fa-file-upload" style="position: absolute; left: 17px; top: 50%; transform: translateY(-50%); color: var(--cyber-blue);"></i>
+        </div>
+        
+        <div style="position: relative; margin-top: 15px;">
+            <input type="text" name="userid" placeholder="أدخل أيدي تيليجرام" required>
+            <i class="fas fa-user-ninja hacker" style="position: absolute; left: 17px; top: 50%; transform: translateY(-50%); color: var(--cyber-blue);"></i>
+        </div>
+
+        <button type="submit" class="btn">
+            <i class="fas fa-bomb"></i> تلغيم الصورة الآن
+        </button>
+
+        <div class="loader"></div>
+        <div class="success-msg">
+            <i class="fas fa-check-circle"></i> تمت عملية التلغيم بنجاح
+        </div>
+    </form>
+
+    <div class="footer">
+        <a href="https://t.me/T_K_T_L" target="_blank" class="footer-btn">
+            <i class="fab fa-telegram"></i>𓆩𝘼𝙇𝙌𝘼𝙀𝘿 𝙆𝙃𝘼𝙇𝙄𝘿
+        </a>
+    </div>
+    </div>
+    <div class="credits">
+        <i class="fas fa-user-secret hacker-icon"></i>
+        <hr class="divider">
+        <p class="rights-text">
+            تصميم و
+            <a href="https://t.me/T_K_T_L" class="secret-link">𝘼𝙇𝙌𝘼𝙀𝘿 𝙆𝙃𝘼𝙇𝙄𝘿</a> 
+            تحت رخصة الهاكرز
+        </p>
+    </div>
+</div>
+
+<script>
+    // Matrix effect
+    var c = document.getElementById("matrix");
+    var ctx = c.getContext("2d");
+
+    function resizeCanvas() {
+        c.width = window.innerWidth;
+        c.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    var chars = "0101010101010101010101010";
+    chars = chars.split("");
+
+    var font_size = 12;
+    var columns = c.width / font_size;
+    var drops = [];
+    for(var x = 0; x < columns; x++)
+        drops[x] = 1;
+
+    function draw() {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+        ctx.fillRect(0, 0, c.width, c.height);
+
+        ctx.fillStyle = "#0F0";
+        ctx.font = font_size + "px 'Courier New'";
+        for(var i = 0; i < drops.length; i++) {
+            var text = chars[Math.floor(Math.random()*chars.length)];
+            ctx.fillText(text, i*font_size, drops[i]*font_size);
+
+            if(drops[i]*font_size > c.height && Math.random() > 0.975)
+                drops[i] = 0;
+
+            drops[i]++;
+        }
+    }
+
+    setInterval(draw, 35);
+
+    // معالجة الفورم
+    document.getElementById('uploadForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        var loader = document.querySelector('.loader');
+        var successMsg = document.querySelector('.success-msg');
+        var submitBtn = document.querySelector('button[type="submit"]');
+        var form = this;
+
+        submitBtn.style.display = 'none';
+        loader.style.display = 'block';
+
+        // محاكاة الإرسال لمدة 1 ثانية
+        setTimeout(function() {
+            loader.style.display = 'none';
+            successMsg.style.display = 'block';
+
+            // الانتقال إلى upload.php بعد 1 ثانية من عرض الرسالة
+            setTimeout(function() {
+                successMsg.style.display = 'none';
+                form.submit(); // إرسال الفورم فعليًا
+            }, 1000);
+            
+        }, 1000);
+    });
+</script>
+
+</body>
+</html>
